@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tapis</title>
+<meta name="description" content="Tapis, l'appli Windows gratuite pour noter chaque jour ce que tu gagnes et ce que tu perds.">
+<meta name="theme-color" content="#0d241b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tapis, note chaque jour ce que tu gagnes et ce que tu perds">
+<meta property="og:description" content="Appli Windows gratuite. Casino, paris sportifs, memecoins, épargne. Tout reste sur ton PC.">
+<meta property="og:url" content="https://zero1fi.github.io/tapis/">
+<meta property="og:image" content="https://zero1fi.github.io/tapis/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#essai" data-t="skip"></a>
+<div class="table" aria-hidden="true"><canvas></canvas></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 3v12M6.500 10 12 15.500 17.500 10M4 20.500h16"/></symbol>
+  <symbol id="env" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v8.500h14V12"/></symbol>
+</svg>
+
+<header class="rack">
+  <a class="logo" href="#haut"><img src="favicon.svg" alt="" width="32" height="32"><span>Tapis</span></a>
+  <div class="bac" aria-hidden="true"></div>
+  <nav>
+    <a href="#appli" data-t="navMonth"></a>
+    <a href="#donnees" data-t="navSafe"></a>
+    <a class="vers" href="#installer" data-t="navGet"></a>
+  </nav>
+</header>
+
+<main id="haut" tabindex="-1">
+  <section class="hero" data-cam="0,1.5,37,0.9,0.12,0.2,-0.02" data-camm="0,1.6,76,0.98,0,0,0.12">
+    <h1 class="cache">Tapis. <span data-t="arc"></span></h1>
+    <p class="cache" data-t="alt"></p>
+    <div class="mise">
+      <a class="btn" data-get><span><b></b><small></small></span><svg width="26" height="26"><use href="#bas"/></svg></a>
+      <p class="indice" data-t="hint"></p>
+    </div>
+  </section>
+
+  <section class="essai" id="essai" tabindex="-1" data-cam="-4.8,10.6,14,0.82,0.16,0.4,-0.02" data-camm="-4.8,10.8,20,0.9,0.08,0,0.62">
+    <div class="texte">
+      <h2 data-t="tryH" data-mots></h2>
+      <p class="corps" data-t="tryP"></p>
+      <p class="touches" aria-label="Ctrl + Alt + N"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></p>
+    </div>
+    <form class="mini" novalidate>
+      <div class="mini-barre"><img src="favicon.svg" alt="" width="18" height="18"><b data-t="quick"></b></div>
+      <div class="choix" role="radiogroup" data-a="kind"></div>
+      <div class="deux">
+        <label class="gain"><span data-t="won"></span><span class="case"><input name="won" inputmode="decimal" autocomplete="off" placeholder="0"><i>€</i></span></label>
+        <label class="perte"><span data-t="lost"></span><span class="case"><input name="lost" inputmode="decimal" autocomplete="off" placeholder="0"><i>€</i></span></label>
+      </div>
+      <button class="btn" type="submit" data-t="add"></button>
+      <p class="retour" role="status" aria-live="polite"></p>
+    </form>
+    <p class="aparte" data-t="remind"></p>
+  </section>
+
+  <section class="appli" id="appli" tabindex="-1" data-cam="0,23,30,1.1,0.1,0,0" data-camm="0,23,30,1.1,0,0,0">
+    <div class="appli-texte">
+      <h2 data-t="appH" data-mots></h2>
+      <div class="onglets" role="tablist"></div>
+    </div>
+    <div class="ecran" data-tilt>
+      <img src="img/mois.webp" width="1920" height="1216" class="on" data-a="altShots.0" id="vue0" role="tabpanel">
+      <img src="img/annee.webp" width="1920" height="1216" loading="lazy" data-a="altShots.1" id="vue1" role="tabpanel">
+      <img src="img/evolution.webp" width="1920" height="1216" loading="lazy" data-a="altShots.2" id="vue2" role="tabpanel">
+    </div>
+    <div class="activites">
+      <ul></ul>
+      <p data-t="kindsP"></p>
+    </div>
+  </section>
+
+  <section class="limite" data-cam="0,40,17,0.36,-0.3,0.4,-0.36" data-camm="0,40,21,0.42,-0.3,0.1,0.28">
+    <div class="texte">
+      <h2 data-t="limH" data-mots></h2>
+      <p class="corps" data-t="limP"></p>
+      <div class="jauge">
+        <p class="jauge-haut"><b aria-live="polite"></b><output></output></p>
+        <input type="range" min="0" max="500" step="25" value="300" data-a="limL">
+      </div>
+      <p class="aparte" data-h="help"></p>
+    </div>
+  </section>
+
+  <section class="image" data-cam="3,58,24,1.05,0.2,0,0" data-camm="0,58,28,1.05,0,0,0">
+    <div class="tirage" data-tilt>
+      <img src="img/partage-montants.webp" width="900" height="921" loading="lazy" class="on" data-a="shareAlt">
+      <img src="img/partage-pourcent.webp" width="900" height="921" loading="lazy" alt="">
+      <img src="img/partage-caches.webp" width="900" height="921" loading="lazy" alt="">
+    </div>
+    <div class="texte">
+      <h2 data-t="shareH" data-mots></h2>
+      <p class="corps" data-t="shareP"></p>
+      <div class="segments" role="radiogroup" data-a="shareH"></div>
+    </div>
+  </section>
+
+  <section class="donnees" id="donnees" tabindex="-1" data-cam="0,74,24,1.05,-0.1,0,0" data-camm="0,74,28,1.05,0,0,0">
+    <div class="texte">
+      <h2 data-t="safeH" data-mots></h2>
+      <p class="corps" data-t="safeP"></p>
+    </div>
+    <div class="fichier">
+      <div class="segments" role="radiogroup" data-a="safeH"></div>
+      <ol aria-live="off"></ol>
+    </div>
+    <dl class="faits"></dl>
+  </section>
+
+  <section class="installer" id="installer" tabindex="-1" data-cam="0,92,24,0.95,0,0,0" data-camm="0,92,28,0.95,0,0,0">
+    <div class="texte">
+      <h2 data-t="getH" data-mots></h2>
+      <a class="btn" data-get><span><b></b><small></small></span><svg width="26" height="26"><use href="#bas"/></svg></a>
+      <p class="aparte"><a href="versions.html" data-t="ver"></a></p>
+    </div>
+    <ol class="cartes"></ol>
+  </section>
+</main>
+
+<div class="fiche" hidden><b></b><strong></strong><span></span></div>
+<footer data-pied></footer>
+<script src="texte.js"></script>
+<script src="mois.js"></script>
+<script src="table.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

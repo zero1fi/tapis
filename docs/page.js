@@ -29,18 +29,20 @@
     });
   }
 
-  // Le bac : une case par partie de la page, elle se remplit de jetons pendant que tu la lis
+  // Un bouton par partie de la page : son jeton se remplit pendant que tu la lis
   const ton = Table.toneOf;
-  const cases = $$(".bac a").map((a, k) => ({ a, k, pose: $("i", a), but: $(a.hash), jetons: [], n: -1 }));
-  const remplit = () => cases.forEach((c) => {
-    const n = Math.max(1, Math.floor((c.pose.clientWidth + 1) / 8));
-    if (n === c.jetons.length) return;
-    c.pose.innerHTML = Array.from({ length: n }, (_, i) => {
-      const [, , w, l] = MOIS[(c.k * 5 + i) % MOIS.length];
-      return `<b class="${ton(w - l)}" style="--i:${i}"></b>`;
-    }).join("");
-    c.jetons = [...c.pose.children];
-    c.n = -1;
+  const ICONES = [
+    ["#2fb877", "M14.500 25.500l1-4 8.500-8.500 3 3-8.500 8.500zM22 15l3 3"],
+    ["#5aa9ff", "M13.500 15h13v11.500h-13zM13.500 19h13M17 13v3.500M23 13v3.500"],
+    ["#e2506b", "M20 13v8.500M20 26.300v.1"],
+    ["#f0b23c", "M20 23.500V13M16 16.500l4-3.800 4 3.800M14 22v4.500h12V22"],
+    ["#a78bfa", "M14.500 19.500h11v7.500h-11zM16.800 19.500v-2.800a3.200 3.200 0 0 1 6.400 0v2.800"],
+  ];
+  const cases = $$(".parties a").map((a, k) => {
+    const [c, d] = ICONES[k];
+    a.style.setProperty("--c", c);
+    a.insertAdjacentHTML("afterbegin", `<svg class="rond" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="16.5"/><circle class="plein" cx="20" cy="20" r="16.5" pathLength="1" transform="rotate(-90 20 20)"/><circle class="crans" cx="20" cy="20" r="16.5"/><path d="${d}"/></svg>`);
+    return { a, k, but: $(a.hash), p: -1 };
   });
 
   // Les téléchargements du site, comptés par GitHub. Les mises à jour passent par un autre fichier, elles n'y sont pas.
@@ -210,7 +212,6 @@
       const b = s.getBoundingClientRect(), t = b.top + scrollY, demi = Math.min(b.height, innerHeight) / 2;
       return { a: t + demi, b: t + Math.max(b.height - innerHeight / 2, demi), c: camera(s) };
     });
-    remplit();
     haut = cases.map((c) => c.but.offsetTop);
     haut.push($("#installer").offsetTop);
     defile();
@@ -219,11 +220,12 @@
     const y = scrollY, m = y + innerHeight / 2;
     const lu = y + innerHeight * 0.45;
     for (const c of cases) {
-      const p = (lu - haut[c.k]) / (haut[c.k + 1] - haut[c.k]), n = Math.round(Math.max(0, Math.min(1, p)) * c.jetons.length);
-      c.a.classList.toggle("ici", p >= 0 && p < 1);
-      if (n === c.n) continue;
-      c.n = n;
-      c.jetons.forEach((b, i) => b.classList.toggle("la", i < n));
+      const v = (lu - haut[c.k]) / (haut[c.k + 1] - haut[c.k]), p = Math.max(0, Math.min(1, v));
+      if (p === c.p) continue;
+      c.p = p;
+      c.a.style.setProperty("--p", p.toFixed(3));
+      c.a.classList.toggle("ici", v >= 0 && v < 1);
+      c.a.classList.toggle("lu", v >= 1);
     }
     if (!trois || !reperes.length) return;
     const i = Math.max(0, reperes.findLastIndex((r) => m >= r.a)), p = reperes[i], q = reperes[i + 1];

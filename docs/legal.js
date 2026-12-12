@@ -21,6 +21,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     ["argon2", "https://github.com/RustCrypto/password-hashes", "RustCrypto", "MIT / Apache-2.0", FR ? "la protection du mot de passe" : "protecting the password"],
     ["serde", "https://serde.rs", "David Tolnay, Erick Tryzelaar", "MIT / Apache-2.0", FR ? "la lecture et l'écriture des données" : "reading and writing data"],
     ["chrono", "https://github.com/chronotope/chrono", "Kang Seonghoon", "MIT / Apache-2.0", FR ? "l'heure du rappel" : "the reminder's time"],
+    ["minisign-verify", "https://github.com/jedisct1/rust-minisign-verify", "Frank Denis", "MIT", FR ? "la signature des mises à jour" : "signing the updates"],
     ["Big Shoulders", "https://github.com/xotypeco/big_shoulders", "The Big Shoulders Project Authors", "OFL-1.1", FR ? "la police des titres et des chiffres" : "headings and figures"],
     ["Hanken Grotesk", "https://github.com/marcologous/hanken-grotesk", "The Hanken Grotesk Project Authors", "OFL-1.1", FR ? "la police des textes" : "body text"],
   ];
@@ -39,12 +40,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       ["Ce que l'appli enregistre", ["Tout est dans <code>%LOCALAPPDATA%\\fr.zero1fi.tapis</code> :", puces([
         "un fichier chiffré par compte, dans <code>comptes</code>, avec tes portfolios, tes montants, tes notes et tes réglages ;",
         "une copie <code>.bak</code> de sa version précédente, chiffrée aussi ;",
-        "<code>reglages.json</code>, en clair : le raccourci, l'heure du rappel et le dernier jour noté, jamais un montant ;",
+        "<code>reglages.json</code>, en clair : le raccourci, l'heure du rappel, le dernier jour noté et le choix pour les mises à jour, jamais un montant ;",
         "le cache de WebView2, le composant de Windows qui affiche les fenêtres.",
       ]), "Ton pseudo sert de nom au fichier de ton compte : quelqu'un qui utilise ta session Windows peut donc le voir. Si tu coches « Lancer Tapis avec Windows », une entrée de démarrage est ajoutée."]],
       ["Mot de passe et clé de secours", ["Ils ne sont enregistrés nulle part. Si tu perds les deux, personne ne peut rouvrir ton compte, moi non plus."]],
-      ["La seule connexion à internet", ["Quand tu utilises une autre devise que l'euro, Tapis demande les cours publics à <code>api.coinbase.com</code>. Coinbase voit alors ton adresse IP, comme n'importe quel site, mais aucun de tes montants."]],
-      ["Le site", ["Des pages fixes, sans formulaire envoyé et sans rien garder dans ton navigateur. Ce que tu tapes dans la case du 30 juin ne quitte pas la page. Les polices viennent du site lui-même.", `L'hébergeur, ${HOST.nom}, peut garder des journaux techniques, dont l'adresse IP, pour protéger son service.`]],
+      ["Les connexions à internet", ["Au lancement puis toutes les six heures, Tapis demande à GitHub si une nouvelle version est sortie, et la télécharge seulement si tu dis oui. GitHub voit ton adresse IP, aucune donnée de ton compte. Ça se coupe dans Réglages.", "Quand tu utilises une autre devise que l'euro, Tapis demande les cours publics à <code>api.coinbase.com</code>. Coinbase voit alors ton adresse IP, comme n'importe quel site, mais aucun de tes montants."]],
+      ["Le site", ["Des pages fixes, sans formulaire envoyé et sans rien garder dans ton navigateur. Ce que tu tapes dans la case du 30 juin ne quitte pas la page. Les polices viennent du site lui-même.", "Le compteur de téléchargements vient de GitHub : ton navigateur le demande à <code>api.github.com</code>, qui voit ton adresse IP. GitHub donne un total, jamais qui a téléchargé.", `L'hébergeur, ${HOST.nom}, peut garder des journaux techniques, dont l'adresse IP, pour protéger son service.`]],
       ["Tout effacer", ["Un compte se supprime dans Réglages. À la désinstallation, coche la suppression des données pour enlever le reste."]],
       ["Tes droits", [`Je n'ai aucune donnée sur toi, donc rien à te rendre ni à effacer. Pour une question : ${moi}. Tu peux aussi saisir la <a href="https://www.cnil.fr">CNIL</a>.`]],
     ]],
@@ -59,9 +60,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     licence: ["Licence", [["Tapis", [`<pre>${MIT}</pre>`]]]],
     credits: ["Crédits", [["Fait par d'autres", [liste]], ["Le reste", ["Le logo, les icônes et la table en 3D ont été dessinés pour Tapis. Les cours des devises viennent de Coinbase."]]]],
     versions: ["Versions", [
-      ["0.2.0, décembre 2026", [puces(["un accueil avec le mois, la semaine et le solde", "l'année entière sur un écran", "les plateformes et les étiquettes", "une image du mois à partager", "la saisie rapide avec Ctrl+Alt+N et le rappel du soir"]), `<a href="${FICHIER}" download>Télécharger la version 0.2.0</a>`]],
+      ["0.3.0, décembre 2026", ["Tapis te prévient quand une nouvelle version sort, et l'installe en un clic.", `<a href="${FICHIER}">Télécharger la version ${V}</a>`]],
+      ["0.2.0, décembre 2026", [puces(["un accueil avec le mois, la semaine et le solde", "l'année entière sur un écran", "les plateformes et les étiquettes", "une image du mois à partager", "la saisie rapide avec Ctrl+Alt+N et le rappel du soir"])]],
       ["0.1.0, décembre 2026", ["La première : comptes chiffrés, calendrier, courbes, portfolios dans plusieurs devises et limite de perte."]],
-      ["Mettre à jour", ["L'appli ne cherche pas les mises à jour toute seule. Ferme Tapis, puis lance le nouvel installateur : tes comptes restent en place."]],
+      ["Mettre à jour", ["À partir de la 0.3.0, une fenêtre s'ouvre dans Tapis quand une version sort. Clique sur « Mettre à jour », tes comptes restent en place.", "Avec la 0.1.0 ou la 0.2.0, télécharge la dernière version ici et lance l'installateur une fois."]],
     ]],
   } : {
     mentions: ["Legal notice", [
@@ -75,12 +77,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       ["What the app saves", ["Everything is in <code>%LOCALAPPDATA%\\fr.zero1fi.tapis</code>:", puces([
         "one encrypted file per account, in <code>comptes</code>, with your portfolios, amounts, notes and settings;",
         "a <code>.bak</code> copy of its previous version, encrypted too;",
-        "<code>reglages.json</code>, in plain text: the shortcut, the reminder time and the last day you logged, never an amount;",
+        "<code>reglages.json</code>, in plain text: the shortcut, the reminder time, the last day you logged and your choice about updates, never an amount;",
         "the cache of WebView2, the Windows component that draws the windows.",
       ]), "Your username is the name of your account's file, so someone using your Windows session can see it. If you tick “Lancer Tapis avec Windows”, a startup entry is added."]],
       ["Password and recovery key", ["They aren't stored anywhere. If you lose both, nobody can reopen your account, me included."]],
-      ["The only internet connection", ["When you use a currency other than the euro, Tapis asks <code>api.coinbase.com</code> for public rates. Coinbase then sees your IP address, like any website would, but none of your amounts."]],
-      ["The site", ["Static pages, no form is ever sent and nothing is kept in your browser. What you type in the June 30 box doesn't leave the page. Fonts come from the site itself.", `The host, ${HOST.nom}, may keep technical logs, including IP addresses, to protect its service.`]],
+      ["Internet connections", ["At launch and then every six hours, Tapis asks GitHub whether a new version is out, and only downloads it if you say yes. GitHub sees your IP address, and nothing from your account. You can turn this off in the settings.", "When you use a currency other than the euro, Tapis asks <code>api.coinbase.com</code> for public rates. Coinbase then sees your IP address, like any website would, but none of your amounts."]],
+      ["The site", ["Static pages, no form is ever sent and nothing is kept in your browser. What you type in the June 30 box doesn't leave the page. Fonts come from the site itself.", "The download counter comes from GitHub: your browser asks <code>api.github.com</code>, which sees your IP address. GitHub gives a total, never who downloaded.", `The host, ${HOST.nom}, may keep technical logs, including IP addresses, to protect its service.`]],
       ["Deleting everything", ["You can delete an account in the settings. When uninstalling, tick the box that removes app data to clear the rest."]],
       ["Your rights", [`I hold no data about you, so there's nothing to hand over or delete. For a question: ${moi}. You can also contact your data protection authority.`]],
     ]],
@@ -95,9 +97,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     licence: ["License", [["Tapis", [`<pre>${MIT}</pre>`]]]],
     credits: ["Credits", [["Made by others", [liste]], ["Everything else", ["The logo, the icons and the 3D table were drawn for Tapis. Currency rates come from Coinbase."]]]],
     versions: ["Versions", [
-      ["0.2.0, December 2026", [puces(["a home screen with the month, the week and the balance", "the whole year on one screen", "platforms and tags", "a picture of the month to share", "quick entry with Ctrl+Alt+N and the evening reminder"]), `<a href="${FICHIER}" download>Download version 0.2.0</a>`]],
+      ["0.3.0, December 2026", ["Tapis tells you when a new version is out, and installs it in one click.", `<a href="${FICHIER}">Download version ${V}</a>`]],
+      ["0.2.0, December 2026", [puces(["a home screen with the month, the week and the balance", "the whole year on one screen", "platforms and tags", "a picture of the month to share", "quick entry with Ctrl+Alt+N and the evening reminder"])]],
       ["0.1.0, December 2026", ["The first one: encrypted accounts, calendar, charts, portfolios in several currencies and a loss limit."]],
-      ["Updating", ["The app doesn't look for updates by itself. Close Tapis, then run the new installer: your accounts stay in place."]],
+      ["Updating", ["From 0.3.0 on, a window opens in Tapis when a version is out. Click “Mettre à jour” and your accounts stay in place.", "On 0.1.0 or 0.2.0, download the latest version here and run the installer once."]],
     ]],
   };
 

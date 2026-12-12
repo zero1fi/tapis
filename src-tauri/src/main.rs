@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod desk;
+mod maj;
 mod vault;
 
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -11,7 +12,7 @@ use tauri_plugin_dialog::DialogExt;
 use vault::Session;
 
 #[derive(Default)]
-struct Current(Mutex<Option<Session>>);
+pub(crate) struct Current(Mutex<Option<Session>>);
 
 #[derive(Serialize)]
 struct Opened {
@@ -113,6 +114,7 @@ fn main() {
         }))
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             Some(vec![desk::HIDDEN]),
@@ -128,12 +130,14 @@ fn main() {
         )
         .manage(Current::default())
         .manage(desk::PrefState::default())
+        .manage(maj::Found::default())
         .setup(|app| desk::setup(app))
         .on_window_event(desk::on_window)
         .invoke_handler(tauri::generate_handler![
             accounts, create_account, login, recover, save,
             change_password, new_recovery_key, delete_account, logout, save_image,
-            desk::get_prefs, desk::set_prefs, desk::mark_noted, desk::open_main, desk::hide_quick
+            desk::get_prefs, desk::set_prefs, desk::set_updates, desk::mark_noted, desk::open_main, desk::hide_quick,
+            maj::check_update, maj::install_update
         ])
         .run(tauri::generate_context!())
         .expect("erreur au lancement de Tapis");

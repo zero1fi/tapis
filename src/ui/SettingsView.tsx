@@ -7,6 +7,7 @@ import { usedCurrencies, useStore } from "../lib/store";
 import { RecoveryKey } from "./Auth";
 import { CurrencyField, Field } from "./bits";
 import { PrefsCard } from "./PrefsCard";
+import { UpdateCard } from "./Update";
 
 function AllRules() {
   const { data, update, toast } = useStore();
@@ -179,6 +180,7 @@ export function SettingsView() {
         <PrefsCard />
         <Rates />
         <Account onKey={setKey} />
+        <UpdateCard />
       </div>
       {key && (
         <div className="over" role="dialog" aria-modal="true">

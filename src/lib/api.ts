@@ -11,6 +11,14 @@ export interface Prefs {
   shortcut: string;
   reminder: string;
   autostart: boolean;
+  updates: boolean;
+  version: string;
+}
+
+export interface NewVersion {
+  version: string;
+  /** Une nouveauté par ligne */
+  notes: string;
 }
 
 /** Dans un navigateur (npm run web), un faux coffre en mémoire permet de travailler l'interface. */
@@ -30,6 +38,9 @@ export const api = {
   logout: () => call<void>("logout"),
   getPrefs: () => call<Prefs>("get_prefs"),
   setPrefs: (p: Prefs) => call<void>("set_prefs", { ...p }),
+  setUpdates: (on: boolean) => call<void>("set_updates", { on }),
+  checkUpdate: () => call<NewVersion | null>("check_update"),
+  installUpdate: () => call<void>("install_update"),
   markNoted: (date: string) => call<void>("mark_noted", { date }),
   saveImage: (name: string, png: string) => call<boolean>("save_image", { name, png }),
   openMain: () => call<void>("open_main"),
@@ -47,6 +58,7 @@ const ERRORS: Record<string, string> = {
   ERR_SHORTCUT: "Ce raccourci est déjà pris par une autre appli.",
   ERR_TIME: "L'heure du rappel n'est pas valable.",
   ERR_AUTOSTART: "Windows a refusé le lancement au démarrage.",
+  ERR_UPDATE: "La mise à jour n'a pas marché. Vérifie ta connexion et réessaie.",
   ERR_LOCKED: "Ta session est fermée. Reconnecte-toi.",
 };
 

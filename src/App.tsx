@@ -7,6 +7,7 @@ import { StoreProvider } from "./lib/store";
 import { Auth } from "./ui/Auth";
 import { Desk } from "./ui/Desk";
 import { TitleBar } from "./ui/TitleBar";
+import { UpdateProvider, UpdateSheet } from "./ui/Update";
 
 function parse(raw: string): Data {
   const base = emptyData();
@@ -26,7 +27,7 @@ export function App() {
   }, [closed]);
 
   return (
-    <>
+    <UpdateProvider>
       <TitleBar />
       {open ? (
         <StoreProvider pseudo={open.pseudo} initial={open.data} onLogout={() => setOpen(null)}>
@@ -35,6 +36,7 @@ export function App() {
       ) : (
         <Auth onOpen={(o: Opened) => setOpen({ pseudo: o.pseudo, data: parse(o.data) })} />
       )}
-    </>
+      <UpdateSheet />
+    </UpdateProvider>
   );
 }

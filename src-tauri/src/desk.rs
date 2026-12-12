@@ -29,6 +29,10 @@ pub struct Prefs {
     last_noted: String,
     last_reminded: String,
     tray_explained: bool,
+    /// Chercher les nouvelles versions
+    updates: bool,
+    /// Derniere version annoncee par une notification
+    announced: String,
 }
 
 impl Default for Prefs {
@@ -40,6 +44,8 @@ impl Default for Prefs {
             last_noted: String::new(),
             last_reminded: String::new(),
             tray_explained: false,
+            updates: true,
+            announced: String::new(),
         }
     }
 }
@@ -53,6 +59,8 @@ pub struct PrefView {
     shortcut: String,
     reminder: String,
     autostart: bool,
+    updates: bool,
+    version: String,
 }
 
 fn file(app: &AppHandle) -> Res<PathBuf> {
@@ -125,6 +133,8 @@ pub fn get_prefs(app: AppHandle, state: State<PrefState>) -> Res<PrefView> {
         shortcut: p.shortcut,
         reminder: p.reminder,
         autostart: app.autolaunch().is_enabled().unwrap_or(false),
+        updates: p.updates,
+        version: app.package_info().version.to_string(),
     })
 }
 
@@ -150,6 +160,21 @@ pub fn set_prefs(app: AppHandle, tray: bool, shortcut: String, reminder: String,
         p.shortcut = shortcut;
         p.reminder = reminder;
     })
+}
+
+#[tauri::command(async)]
+pub fn set_updates(app: AppHandle, on: bool) -> Res<()> {
+    change(&app, |p| p.updates = on)
+}
+
+/// Vrai la premiere fois seulement qu'une version est annoncee
+pub fn announce(app: &AppHandle, version: &str) -> bool {
+    let mut new = false;
+    let saved = change(app, |p| {
+        new = p.announced != version;
+        p.announced = version.into();
+    });
+    new && saved.is_ok()
 }
 
 #[tauri::command(async)]

@@ -2,12 +2,12 @@
 
 <a href="https://zero1fi.github.io/tapis/"><img src=".github/assets/banner.svg" width="100%" alt="TAPIS : ce que tu gagnes, ce que tu perds. Appli Windows gratuite, données chiffrées." /></a>
 
-[![Télécharger](https://img.shields.io/badge/télécharger-Windows_10_et_11-d3141c?style=for-the-badge&labelColor=0d0b0c&logo=windows&logoColor=ebe5d8)](https://zero1fi.github.io/tapis/telecharger/Tapis-setup.exe)
+[![Télécharger](https://img.shields.io/badge/télécharger-Windows_10_et_11-d3141c?style=for-the-badge&labelColor=0d0b0c&logo=windows&logoColor=ebe5d8)](https://github.com/zero1fi/tapis/releases/latest/download/Tapis-setup.exe)
 [![Site](https://img.shields.io/badge/le_site-zero1fi.github.io%2Ftapis-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](https://zero1fi.github.io/tapis/)
 [![Chiffré](https://img.shields.io/badge/données-chiffrées-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](#第六話--ton-argent-ne-regarde-que-toi)
 [![MIT](https://img.shields.io/badge/licence-MIT-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](LICENSE)
 
-**[⬇ Télécharger Tapis](https://zero1fi.github.io/tapis/telecharger/Tapis-setup.exe)** &nbsp;&nbsp;┃&nbsp;&nbsp; [Le site](https://zero1fi.github.io/tapis/) &nbsp;&nbsp;┃&nbsp;&nbsp; [Installer](#第七話--installer) &nbsp;&nbsp;┃&nbsp;&nbsp; [Notes techniques](#第八話--notes-techniques)
+**[⬇ Télécharger Tapis](https://github.com/zero1fi/tapis/releases/latest/download/Tapis-setup.exe)** &nbsp;&nbsp;┃&nbsp;&nbsp; [Le site](https://zero1fi.github.io/tapis/) &nbsp;&nbsp;┃&nbsp;&nbsp; [Installer](#第七話--installer) &nbsp;&nbsp;┃&nbsp;&nbsp; [Notes techniques](#第八話--notes-techniques)
 
 <br />
 
@@ -19,7 +19,7 @@
 
 > [!TIP]
 > **Note chaque jour ce que tu gagnes et ce que tu perds : casino, paris sportifs, memecoins, épargne.**
-> Appli Windows gratuite, 2,4 Mo. Tout reste sur ton PC, dans un fichier chiffré.
+> Appli Windows gratuite, 3,3 Mo. Tout reste sur ton PC, dans un fichier chiffré.
 
 <p align="center"><img src=".github/assets/divider.svg" width="100%" alt="" /></p>
 
@@ -87,17 +87,17 @@ Tapis fait l'image, tu la colles dans Discord ou où tu veux. Montants, pourcent
 - **Un fichier chiffré par compte, sur ton PC** (XChaCha20-Poly1305). La clé est protégée par ton mot de passe et par une clé de secours (Argon2id).
 - **La clé de secours** t'est donnée à la création du compte. Note-la ailleurs que sur ce PC : sans le mot de passe ni elle, les données sont perdues.
 - **La version précédente** de ton fichier est gardée à côté, au cas où une sauvegarde serait coupée.
-- **Pas de serveur, pas d'inscription, pas de statistiques.** Seule connexion : les cours publics de Coinbase, quand tu utilises une autre devise que l'euro.
+- **Pas de serveur, pas d'inscription, pas de statistiques.** Tapis se connecte seulement à GitHub pour voir si une version est sortie (ça se coupe dans Réglages), et à Coinbase pour les cours publics quand tu utilises une autre devise que l'euro.
 
 <p align="center"><img src=".github/assets/divider.svg" width="100%" alt="" /></p>
 
 ## 第七話 — Installer
 
-1. Télécharge **[Tapis-setup.exe](https://zero1fi.github.io/tapis/telecharger/Tapis-setup.exe)** (Windows 10 et 11, 2,4 Mo) et ouvre-le. Pas besoin des droits administrateur : Tapis s'installe juste pour toi.
+1. Télécharge **[Tapis-setup.exe](https://github.com/zero1fi/tapis/releases/latest/download/Tapis-setup.exe)** (Windows 10 et 11, 3,3 Mo) et ouvre-le. Pas besoin des droits administrateur : Tapis s'installe juste pour toi.
 2. Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Informations complémentaires**, puis **Exécuter quand même**. Il apparaît parce que l'appli n'est pas signée : un certificat coûte cher.
 3. Crée ton compte : un pseudo, un mot de passe, et la clé de secours à mettre de côté. Le compte n'existe que sur ton PC.
 
-L'appli est en français pour l'instant.
+Quand une nouvelle version sort, Tapis te le dit et l'installe en un clic. L'appli est en français pour l'instant.
 
 <p align="center"><img src=".github/assets/divider.svg" width="100%" alt="" /></p>
 
@@ -121,8 +121,21 @@ Les scripts appellent `node` directement parce que le `&` du nom de dossier cass
 ### Site
 
 Le site est dans `docs/`, sans étape de construction : `npm run site` l'ouvre sur http://localhost:1438.
-L'installateur proposé est `docs/telecharger/Tapis-setup.exe`. Après un `npm run build`, copie le nouveau à cet endroit et change `V` en haut de `docs/texte.js`.
+Le bouton de téléchargement donne le `Tapis-setup.exe` de la dernière version publiée sur GitHub.
 L'hébergeur cité dans les mentions légales est `HOST`, en haut de `docs/legal.js`.
+
+### Sortir une version
+
+1. Mets le nouveau numéro dans `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `package.json` et `docs/texte.js` (`V`).
+2. Écris les nouveautés dans `nouveautes.txt`, une par ligne, et ajoute-les aux versions de `docs/legal.js`.
+3. Commit et push, puis `npm run publier`. Le script construit, signe et publie la version sur GitHub.
+
+Un push seul ne prévient personne : l'appli regarde les versions publiées, au lancement puis toutes les six heures.
+`npm run sortie` fait la même chose sans publier, le résultat est dans `sortie/`.
+
+Le fichier est publié deux fois : `Tapis-setup.exe` pour le site, `Tapis-maj.exe` pour les mises à jour. Le compteur du site n'additionne que le premier.
+
+La clé de signature est `~/.tauri/tapis-updater.key`, hors du dépôt. Garde une copie : sans elle, les Tapis déjà installés refuseront toute mise à jour.
 
 ### Données
 
@@ -132,12 +145,13 @@ Sans l'un des deux, les données sont perdues.
 
 Les réglages du raccourci et du rappel sont à part, en clair, dans `reglages.json` : ils servent aussi quand aucun compte n'est ouvert. On y trouve le dernier jour noté, jamais un montant.
 
-Seule connexion réseau : les cours publics de Coinbase, quand une devise autre que l'euro est utilisée.
+Connexions réseau : GitHub pour savoir si une version est sortie (ça se coupe dans Réglages), et les cours publics de Coinbase quand une devise autre que l'euro est utilisée.
 
 ### Code
 
 - `src-tauri/src/vault.rs` : comptes et chiffrement
 - `src-tauri/src/desk.rs` : icône près de l'horloge, raccourci, mini-fenêtre, rappel
+- `src-tauri/src/maj.rs` : mises à jour
 - `src/lib/calc.ts` : tous les calculs
 - `src/ui` : les écrans
 

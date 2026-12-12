@@ -12,7 +12,6 @@
     $("small", a).textContent = MOBILE ? T.sendMeta : T.getMeta;
     if (!MOBILE) {
       a.href = FICHIER;
-      a.download = "Tapis-setup.exe";
       continue;
     }
     $("use", a).setAttribute("href", "#env");
@@ -30,11 +29,31 @@
     });
   }
 
-  // Le bac : un jeton par jour du mois d'exemple
+  // Le bac : une case par partie de la page, elle se remplit de jetons pendant que tu la lis
   const ton = Table.toneOf;
-  const bac = $(".bac");
-  bac.innerHTML = MOIS.map(([, , w, l]) => `<i class="${ton(w - l)}"></i>`).join("");
-  const barres = [...bac.children];
+  const cases = $$(".bac a").map((a, k) => ({ a, k, pose: $("i", a), but: $(a.hash), jetons: [], n: -1 }));
+  const remplit = () => cases.forEach((c) => {
+    const n = Math.max(1, Math.floor((c.pose.clientWidth + 1) / 8));
+    if (n === c.jetons.length) return;
+    c.pose.innerHTML = Array.from({ length: n }, (_, i) => {
+      const [, , w, l] = MOIS[(c.k * 5 + i) % MOIS.length];
+      return `<b class="${ton(w - l)}" style="--i:${i}"></b>`;
+    }).join("");
+    c.jetons = [...c.pose.children];
+    c.n = -1;
+  });
+
+  // Les téléchargements du site, comptés par GitHub. Les mises à jour passent par un autre fichier, elles n'y sont pas.
+  fetch("https://api.github.com/repos/zero1fi/tapis/releases?per_page=100").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((l) => {
+    if (!l.length) return;
+    const total = l.flatMap((v) => v.assets).filter((f) => f.name === "Tapis-setup.exe").reduce((s, f) => s + f.download_count, 0);
+    const chiffres = String(total).padStart(3, "0");
+    for (const c of $$(".compteur")) {
+      c.innerHTML = `<span aria-hidden="true">${[...chiffres].map((n, i) => `<i><b style="--n:${n};--i:${i}">${[..."0123456789"].map((x) => `<span>${x}</span>`).join("")}</b></i>`).join("")}</span><span class="cache">${total}</span>${T.dl(total)}`;
+      c.hidden = false;
+      io.observe(c);
+    }
+  }).catch(() => { /* GitHub ne répond pas : la page vit sans compteur */ });
 
   // Découpe des titres et des paragraphes en mots
   for (const h of $$("[data-mots]")) h.innerHTML = h.textContent.split(" ").map((m, i) => `<span class="m" style="--i:${i}"><i>${m}</i></span>`).join(" ");
@@ -53,7 +72,7 @@
   }).join("");
 
   // Apparitions, une seule fois
-  for (const e of $$(".ecran, .tirage, .mini, .jauge, .fichier, .touches, .activites, .onglets, .faits div, .essai .aparte, .installer .btn")) e.classList.add("app");
+  for (const e of $$(".ecran, .mini, .jauge, .fichier, .touches, .activites, .onglets, .faits div, .essai .aparte, .installer .btn")) e.classList.add("app");
   const vu = (es, io) => {
     for (const { isIntersecting, target: el } of es) {
       if (!isIntersecting) continue;
@@ -69,7 +88,14 @@
   const io = new IntersectionObserver(vu, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
   // Les images démarrent presque entièrement masquées : seul leur bord haut compte
   const bord = new IntersectionObserver(vu, { rootMargin: "0px 0px -22% 0px" });
-  for (const e of $$("[data-mots], .corps, .app, .cartes")) (e.matches(".ecran, .tirage") ? bord : io).observe(e);
+  for (const e of $$("[data-mots], .corps, .app, .cartes")) (e.matches(".ecran") ? bord : io).observe(e);
+  // L'image est distribuée quand on la voit vraiment, et à nouveau si on revient dessus plus tard
+  new IntersectionObserver((es) => {
+    for (const { isIntersecting, intersectionRatio: r, target: el } of es) {
+      if (r > 0.4) el.classList.add("vu");
+      else if (!isIntersecting) el.classList.remove("vu");
+    }
+  }, { threshold: [0, 0.42] }).observe($(".tirage"));
 
   // Groupe de choix, au clavier et à la souris
   function groupe(el, attr, change) {
@@ -99,11 +125,21 @@
   const radios = (l) => l.map((t, i) => `<button type="button" role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}">${t}</button>`).join("");
   montre(vues)(0);
   groupe(onglets, "aria-selected", montre(vues));
-  const tirages = $$(".tirage img"), parts = $(".image .segments");
+  const tirages = $$(".face img"), carte = $(".carte"), parts = $(".image .segments");
   parts.innerHTML = radios(T.shareOpt);
   for (const t of tirages) t.alt = T.shareAlt;
   montre(tirages)(0);
-  groupe(parts, "aria-checked", montre(tirages));
+  // Changer d'image retourne la carte
+  groupe(parts, "aria-checked", async (i) => {
+    const tourne = (a, b, easing) => carte.animate([a, b].map((d) => ({ transform: `perspective(1400px) rotateY(${d}deg)` })), { duration: 190, easing, fill: "forwards" });
+    const aller = tourne(0, 90, "ease-in");
+    await aller.finished;
+    montre(tirages)(i);
+    const retour = tourne(-90, 0, "cubic-bezier(.2,.7,.3,1)");
+    aller.cancel();
+    await retour.finished;
+    retour.cancel();
+  });
 
   // Le fichier : les lignes deviennent lisibles avec le mot de passe
   const lignes = [14, 15, 16, 18, 19, 20, 21].map((j) => {
@@ -168,19 +204,27 @@
     const [x, z, dist, pitch, yaw, sx, sy] = (petit() ? s.dataset.camm : s.dataset.cam).split(",").map(Number);
     return { x, z, dist, pitch, yaw, sx, sy, dim: s.matches(".hero, .essai, .limite") ? 1 : 0.74 };
   };
-  let reperes = [], haut = 0;
+  let reperes = [], haut = [];
   function mesure() {
     reperes = scenes.map((s) => {
       const b = s.getBoundingClientRect(), t = b.top + scrollY, demi = Math.min(b.height, innerHeight) / 2;
       return { a: t + demi, b: t + Math.max(b.height - innerHeight / 2, demi), c: camera(s) };
     });
-    haut = document.documentElement.scrollHeight - innerHeight;
+    remplit();
+    haut = cases.map((c) => c.but.offsetTop);
+    haut.push($("#installer").offsetTop);
     defile();
   }
   function defile() {
     const y = scrollY, m = y + innerHeight / 2;
-    const n = Math.max(2, Math.round(Math.min(1, y / Math.max(1, haut)) * barres.length));
-    barres.forEach((b, i) => b.classList.toggle("la", i < n));
+    const lu = y + innerHeight * 0.45;
+    for (const c of cases) {
+      const p = (lu - haut[c.k]) / (haut[c.k + 1] - haut[c.k]), n = Math.round(Math.max(0, Math.min(1, p)) * c.jetons.length);
+      c.a.classList.toggle("ici", p >= 0 && p < 1);
+      if (n === c.n) continue;
+      c.n = n;
+      c.jetons.forEach((b, i) => b.classList.toggle("la", i < n));
+    }
     if (!trois || !reperes.length) return;
     const i = Math.max(0, reperes.findLastIndex((r) => m >= r.a)), p = reperes[i], q = reperes[i + 1];
     let c = { ...p.c };

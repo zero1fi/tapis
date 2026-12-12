@@ -1,5 +1,5 @@
 // Tous les textes du site, en français et en anglais. La langue suit le navigateur.
-const V = "0.2.0";
+const V = "0.3.0";
 const FR = navigator.languages.some((l) => l.toLowerCase().startsWith("fr"));
 const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
 const nb = (n, d = 0) => new Intl.NumberFormat(FR ? "fr-FR" : "en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n).replace(/\u202f/g, "\u00a0");
@@ -10,11 +10,12 @@ const argent = (n, signe = true) => {
 
 const T = FR ? {
   desc: "Tapis, l'appli Windows gratuite pour noter chaque jour ce que tu gagnes et ce que tu perds : casino, paris sportifs, memecoins, épargne. Tout reste sur ton PC.",
-  skip: "Aller au contenu", home: "Accueil", navMonth: "L'appli", navSafe: "Tes données", navGet: "Télécharger",
+  skip: "Aller au contenu", home: "Accueil", nav: ["Essayer", "L'appli", "Ta limite", "Partager", "Tes données"], navGet: "Télécharger",
+  dl: (n) => (n < 2 ? "téléchargement" : "téléchargements"),
   arc: "Note chaque jour ce que tu gagnes et ce que tu perds", month: "Juin, exemple",
   days: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
   alt: "Une table de casino vue de haut. Le mois de juin est imprimé sur le tapis, et chaque jour porte une pile de jetons : verte pour un jour gagnant, rouge pour un jour perdant, dorée pour un gros win.",
-  get: "Télécharger Tapis", getMeta: "Gratuit, Windows 10 et 11, 2,4 Mo",
+  get: "Télécharger Tapis", getMeta: "Gratuit, Windows 10 et 11, 3,3 Mo",
   send: "Envoyer le lien à mon PC", sendMeta: "Tapis s'installe sur Windows", sent: "Lien copié",
   hint: MOBILE ? "Touche une pile pour voir la journée." : "Passe la souris sur une pile pour voir la journée.",
   kinds: { casino: "Casino", bets: "Paris sportifs", trading: "Memecoins", savings: "Épargne", custom: "Autre" },
@@ -47,7 +48,7 @@ const T = FR ? {
   safeOff: "Sans le mot de passe", safeOn: "Avec le mot de passe",
   facts: [
     ["Mot de passe oublié", "À la création du compte, Tapis te donne une clé de secours. C'est le seul autre moyen d'entrer : note-la ailleurs que sur ce PC."],
-    ["Rien n'est envoyé", "Pas de serveur, pas d'inscription, pas de statistiques. Tapis va seulement chercher les cours publics sur Coinbase quand tu utilises une autre devise que l'euro."],
+    ["Rien n'est envoyé", "Pas de serveur, pas d'inscription, pas de statistiques. Tapis va seulement voir si une nouvelle version est sortie, et chercher les cours publics sur Coinbase quand tu utilises une autre devise que l'euro."],
     ["Une copie de secours", "La version précédente de ton fichier est gardée à côté, au cas où une sauvegarde serait coupée."],
   ],
   getH: "Installe Tapis",
@@ -61,7 +62,8 @@ const T = FR ? {
   f: { gh: "GitHub", get: "Télécharger", ver: "Versions", lic: "Licence", cred: "Crédits", ment: "Mentions légales", conf: "Confidentialité", cond: "Conditions d'utilisation" },
 } : {
   desc: "Tapis is a free Windows app to log what you win and lose every day: casino, sports bets, memecoins, savings. Everything stays on your PC.",
-  skip: "Skip to content", home: "Home", navMonth: "The app", navSafe: "Your data", navGet: "Download",
+  skip: "Skip to content", home: "Home", nav: ["Try it", "The app", "Your limit", "Share", "Your data"], navGet: "Download",
+  dl: (n) => (n === 1 ? "download" : "downloads"),
   arc: "Log what you win and what you lose, every day", month: "June, example",
   days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   alt: "A casino table seen from above. The month of June is printed on the felt and each day holds a stack of chips: green for a winning day, red for a losing day, gold for a big win.",
@@ -98,7 +100,7 @@ const T = FR ? {
   safeOff: "Without the password", safeOn: "With the password",
   facts: [
     ["Forgot your password", "When you create your account, Tapis gives you a recovery key. It's the only other way in, so keep it somewhere other than this PC."],
-    ["Nothing is sent", "No server, no sign-up, no analytics. Tapis only fetches public rates from Coinbase when you use a currency other than the euro."],
+    ["Nothing is sent", "No server, no sign-up, no analytics. Tapis only checks whether a new version is out, and fetches public rates from Coinbase when you use a currency other than the euro."],
     ["A backup copy", "The version before your last change is kept next to the file, in case a save gets cut off."],
   ],
   getH: "Install Tapis",
@@ -119,7 +121,8 @@ const colle = (v) => {
 };
 if (FR) colle(T);
 
-const FICHIER = "telecharger/Tapis-setup.exe";
+// Le fichier de la dernière version publiée sur GitHub, c'est lui que le compteur compte
+const FICHIER = "https://github.com/zero1fi/tapis/releases/latest/download/Tapis-setup.exe";
 document.documentElement.lang = FR ? "fr" : "en";
 document.querySelector('meta[name="description"]').content = T.desc;
 const lire = (k) => k.split(".").reduce((o, p) => o?.[p], T);

@@ -21,7 +21,10 @@ export async function fake<T>(cmd: string, a: Record<string, unknown>): Promise<
     case "change_password": if (acc!.password !== a.old) throw "ERR_SECRET"; acc!.password = String(a.password); return undefined as T;
     case "new_recovery_key": if (acc!.password !== a.password) throw "ERR_SECRET"; return (acc!.key = key()) as T;
     case "delete_account": if (acc!.password !== a.password) throw "ERR_SECRET"; db.delete(id); me = null; return undefined as T;
-    case "get_prefs": return { tray: true, shortcut: "Ctrl+Alt+N", reminder: "", autostart: false } as T;
+    case "get_prefs": return { tray: true, shortcut: "Ctrl+Alt+N", reminder: "", autostart: false, updates: true, version: "0.3.0" } as T;
+    // Ouvre la page avec ?maj pour voir la fenêtre de mise à jour
+    case "check_update": return (location.search.includes("maj") ? { version: "9.9.9", notes: "Une nouveauté\nUne autre" } : null) as T;
+    case "install_update": throw "ERR_UPDATE";
     case "logout": me = null; return undefined as T;
     default: return true as T;
   }

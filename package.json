@@ -1,7 +1,7 @@
 {
   "name": "tapis",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "web": "node node_modules/vite/bin/vite.js",
@@ -10,7 +10,9 @@
     "test": "node node_modules/vitest/vitest.mjs run",
     "tauri": "node node_modules/@tauri-apps/cli/tauri.js",
     "dev": "node node_modules/@tauri-apps/cli/tauri.js dev",
-    "build": "node node_modules/@tauri-apps/cli/tauri.js build"
+    "build": "node node_modules/@tauri-apps/cli/tauri.js build",
+    "sortie": "node scripts/sortie.mjs",
+    "publier": "node scripts/sortie.mjs --publier"
   },
   "dependencies": {
     "@fontsource-variable/big-shoulders": "^5.3.1",

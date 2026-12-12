@@ -6,3 +6,5 @@ src-tauri/gen/
 .env.*
 *.log
 .claude/
+sortie/
+*.key

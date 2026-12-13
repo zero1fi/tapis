@@ -1,7 +1,7 @@
 {
   "name": "tapis",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "web": "node node_modules/vite/bin/vite.js",

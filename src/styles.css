@@ -470,3 +470,59 @@ tbody th .chip { display: inline-block; vertical-align: -6px; margin-right: 6px;
   .months { grid-template-columns: repeat(3, 1fr); }
   .rail .spark { display: none; }
 }
+
+/* Couleurs du calendrier */
+.thresholds { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.thresholds legend { padding: 0; margin-bottom: 10px; color: var(--soft); font-size: 13px; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; }
+.legend span { display: grid; gap: 2px; padding: 8px 10px; border-left: 1px solid var(--line); }
+.legend span:first-child { border-left: 0; }
+.legend b { font: 700 17px/1.1 var(--display); white-space: nowrap; }
+.legend small { font-size: 12px; color: var(--soft); }
+.legend .t-loss { background: rgba(var(--loss-rgb), 0.36); }
+.legend .t-flat { background: rgba(var(--flat-rgb), 0.22); }
+.legend .t-gain { background: rgba(var(--gain-rgb), 0.34); }
+.legend .t-big { background: linear-gradient(150deg, #ffe08a, #eeb02f 60%, #d99412); }
+.legend .t-big b, .legend .t-big small { color: #2c1e00; }
+
+/* Conseils */
+.advice { list-style: none; padding: 0; display: grid; gap: 10px; }
+.advice li { display: grid; gap: 4px; padding: 12px 14px 12px 16px; border-radius: 6px; background: rgba(239, 233, 218, 0.04); border: 1px solid var(--line); }
+.advice li.warn { border-color: rgba(var(--flat-rgb), 0.35); background: rgba(var(--flat-rgb), 0.1); }
+.advice b { font-weight: 650; }
+.advice p { color: var(--soft); font-size: 14px; max-width: 70ch; }
+.hometips { gap: 8px; }
+.hometips .txt { justify-self: start; padding: 0; min-height: 32px; }
+.rail .dot { width: 8px; height: 8px; flex: none; margin-left: auto; border-radius: 50%; background: var(--flat); box-shadow: 0 0 0 3px rgba(var(--flat-rgb), 0.2); }
+
+.losstip { position: fixed; z-index: 26; right: 20px; bottom: 20px; width: 360px; display: grid; gap: 8px; padding: 18px 20px 12px; border-radius: 10px; background: #18231f; border: 1px solid rgba(var(--flat-rgb), 0.5); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); animation: up 0.5s var(--ease) both; }
+.losstip b { font: 700 21px/1.15 var(--display); }
+.losstip p { color: var(--soft); font-size: 14.5px; }
+.losstip div { display: flex; gap: 6px; margin-left: -10px; }
+.losstip button { min-height: 40px; padding: 0 10px; border-radius: 6px; color: var(--ink); font-weight: 600; transition: background 0.15s; }
+.losstip button:hover { background: var(--line); }
+.losstip button + button { color: var(--soft); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+.party small { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; }
+
+/* Page Aide */
+.settings.aide .cards { grid-template-columns: repeat(2, minmax(0, 540px)); }
+.now dl { display: flex; gap: 36px; flex-wrap: wrap; }
+.now dt { color: var(--soft); font-size: 13px; }
+.now dd { font: 700 34px/1.1 var(--display); }
+.rules { display: grid; gap: 10px; padding-left: 18px; color: var(--soft); }
+.rules li::marker { color: var(--flat); }
+.signs { display: grid; gap: 4px; }
+.signs .check { align-items: start; min-height: 36px; color: var(--soft); }
+.signs .check input { margin-top: 2px; flex: none; }
+.verdict { padding: 10px 14px; border-radius: 6px; background: rgba(239, 233, 218, 0.05); }
+.card > p.verdict.mid { color: var(--ink); background: rgba(var(--flat-rgb), 0.14); }
+.card > p.verdict.bad { color: var(--ink); background: rgba(var(--loss-rgb), 0.22); }
+.worth b { color: var(--ink); }
+.worth b.down { color: var(--loss); }
+.talk > div { display: grid; gap: 6px; justify-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
+.talk > div:first-of-type { padding-top: 0; border-top: 0; }
+.talk p { color: var(--soft); font-size: 14px; }
+.copy { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 6px; background: var(--field); border: 1px solid var(--line2); font-weight: 600; transition: border-color 0.15s; }
+.copy:hover { border-color: var(--ink); }
+.copy svg { color: var(--soft); }

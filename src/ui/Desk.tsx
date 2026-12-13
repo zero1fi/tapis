@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { buildView, isoOf, shiftMonth, sumMonth } from "../lib/calc";
 import { monthName, short } from "../lib/format";
 import type { Portfolio } from "../lib/model";
+import { advice, helpOf, signals } from "../lib/aide";
 import { useStore } from "../lib/store";
+import { AideView } from "./Aide";
 import { Chip, Icon } from "./bits";
 import { DayPanel } from "./DayPanel";
 import { Evolution } from "./Evolution";
@@ -14,7 +16,7 @@ import { SettingsView } from "./SettingsView";
 import { Share } from "./Share";
 import { Year } from "./Year";
 
-type Page = "home" | "month" | "year" | "evolution" | "settings";
+type Page = "home" | "month" | "year" | "evolution" | "settings" | "aide";
 
 const TABS: [Page, string][] = [["month", "Calendrier"], ["year", "Année"], ["evolution", "Évolution"]];
 
@@ -52,6 +54,14 @@ export function Desk() {
     setFocus((f) => f + 1);
   };
 
+  const warn = useMemo(() => helpOf(data).on && advice(signals(data, today), helpOf(data)).some((a) => a.level === "warn"), [data, today]);
+
+  useEffect(() => {
+    const go = () => setPage("aide");
+    addEventListener("tapis:aide", go);
+    return () => removeEventListener("tapis:aide", go);
+  }, []);
+
   // N : aller directement à la saisie
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -87,14 +97,14 @@ export function Desk() {
   const own = data.portfolios.find((p) => p.id === pid);
   const choose = (id: string | null) => {
     setPid(id);
-    if (page === "settings" || page === "home") setPage("month");
+    if (page === "settings" || page === "home" || page === "aide") setPage("month");
   };
   const net = (id: string | null) => {
     const n = nets.get(id)!;
     return <em className={n.net > 0 ? "up" : n.net < 0 ? "down" : ""}>{n.net ? short(n.net, n.view.rules.currency) : "0"}</em>;
   };
 
-  const here = (id: string | null) => pid === id && page !== "settings" && page !== "home";
+  const here = (id: string | null) => pid === id && page !== "settings" && page !== "home" && page !== "aide";
   const step = page === "year" ? 12 : 1;
   const atEnd = page === "year" ? month.slice(0, 4) >= today.slice(0, 4) : month >= thisMonth;
 
@@ -116,12 +126,13 @@ export function Desk() {
           <button className="addp" onClick={() => setForm("new")}><Icon name="plus" /> Nouveau portfolio</button>
         </div>
         <div className="railfoot">
+          <button aria-current={page === "aide"} onClick={() => setPage("aide")}><Icon name="help" /> Aide {warn && <i className="dot" aria-label="Un conseil t'attend" />}</button>
           <button aria-current={page === "settings"} onClick={() => setPage("settings")}><Icon name="gear" /> Réglages</button>
           <button onClick={logout}><Icon name="lock" /> <span className="cut">Déconnecter {pseudo}</span></button>
         </div>
       </nav>
 
-      {page === "settings" ? <SettingsView /> : (
+      {page === "settings" ? <SettingsView /> : page === "aide" ? <AideView /> : (
         <main className="board">
           {page !== "home" && <div className="bar">
             <div className="monthnav">

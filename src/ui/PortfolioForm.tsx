@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { parseAmount } from "../lib/calc";
 import { symbol, typed } from "../lib/format";
 import { COLORS, defaultRules, KINDS, uid, type Kind, type Portfolio } from "../lib/model";
-import { Chip, CurrencyField, Field, Icon } from "./bits";
+import { Chip, CurrencyField, Field, Icon, Thresholds } from "./bits";
 
 interface Props {
   initial?: Portfolio;
@@ -48,7 +48,7 @@ export function PortfolioForm({ initial, first, hasEntries, onSave, onCancel, on
     if (!name.trim()) return setError("Donne un nom à ce portfolio.");
     if (currency.length < 2) return setError("Indique le code de la devise.");
     if (l === null || n === null || b === null || cap === null) return setError("Un des montants n'est pas un nombre.");
-    if (b > 0 && b <= n) return setError("Le gros win doit dépasser le seuil du jaune.");
+    if (b > 0 && b <= n) return setError("Le gros win doit être plus grand que la zone jaune.");
     onSave({ id: initial?.id ?? uid(), kind, name: name.trim(), color, currency, limit: l || null, neutral: n, big: b, capital: cap || null });
   }
 
@@ -84,10 +84,7 @@ export function PortfolioForm({ initial, first, hasEntries, onSave, onCancel, on
             {hasEntries && currency !== initial?.currency && <p className="hint">Les montants déjà notés gardent le même chiffre, ils ne sont pas convertis.</p>}
             <Field label="Capital de départ" inputMode="decimal" unit={unit} value={capital} onChange={(e) => setCapital(e.target.value)} placeholder="Pas de suivi du solde" hint={kind === "savings" ? "Ce que tu mets de côté s'y ajoute tout seul." : "Si tu remets de l'argent, augmente ce montant."} />
             <Field label="Limite de perte par mois" inputMode="decimal" unit={unit} value={limit} onChange={(e) => setLimit(e.target.value)} placeholder="Pas de limite" hint="L'app te prévient à 80 %, puis quand tu l'atteins." />
-            <div className="two">
-              <Field label="Jaune jusqu'à ±" inputMode="decimal" unit={unit} value={neutral} onChange={(e) => setNeutral(e.target.value)} />
-              <Field label="Gros win dès" inputMode="decimal" unit={unit} value={big} onChange={(e) => setBig(e.target.value)} />
-            </div>
+            <Thresholds neutral={neutral} big={big} currency={currency} onNeutral={setNeutral} onBig={setBig} />
             {error && <p className="error" role="alert">{error}</p>}
             <div className="actions">
               <button className="btn">{initial ? "Enregistrer" : "Créer le portfolio"}</button>

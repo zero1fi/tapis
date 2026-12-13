@@ -84,7 +84,7 @@ export function Party({ text, onDone }: { text: string; onDone: () => void }) {
   return (
     <div className="party" role="status">
       <canvas ref={ref} />
-      <p><span>Gros win</span><strong>{text}</strong></p>
+      <p><span>Gros win</span><strong>{text}</strong><small>Retire-en une partie avant de rejouer</small></p>
     </div>
   );
 }

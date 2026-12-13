@@ -5,14 +5,16 @@ import { symbol, typed } from "../lib/format";
 import { defaultRules } from "../lib/model";
 import { usedCurrencies, useStore } from "../lib/store";
 import { RecoveryKey } from "./Auth";
-import { CurrencyField, Field } from "./bits";
+import { CurrencyField, Field, Thresholds } from "./bits";
 import { PrefsCard } from "./PrefsCard";
 import { UpdateCard } from "./Update";
 
+/** Avec un seul portfolio, règle directement ses couleurs : la vue « Tout » n'existe pas. */
 function AllRules() {
   const { data, update, toast } = useStore();
-  const s = data.settings;
-  const [base, setBase] = useState(s.base);
+  const solo = data.portfolios.length === 1 ? data.portfolios[0] : null;
+  const s = solo ?? data.settings;
+  const [base, setBase] = useState(solo ? solo.currency : data.settings.base);
   const [limit, setLimit] = useState(typed(s.limit));
   const [neutral, setNeutral] = useState(typed(s.neutral));
   const [big, setBig] = useState(typed(s.big));
@@ -32,22 +34,21 @@ function AllRules() {
     const [l, n, b] = [limit, neutral, big].map(parseAmount);
     if (base.length < 2) return setError("Indique le code de la devise.");
     if (l === null || n === null || b === null) return setError("Un des montants n'est pas un nombre.");
-    if (b > 0 && b <= n) return setError("Le gros win doit dépasser le seuil du jaune.");
+    if (b > 0 && b <= n) return setError("Le gros win doit être plus grand que la zone jaune.");
     setError("");
-    update((d) => ({ ...d, settings: { ...d.settings, base, limit: l || null, neutral: n, big: b } }));
+    const rules = { limit: l || null, neutral: n, big: b };
+    if (solo) update((d) => ({ ...d, portfolios: d.portfolios.map((p) => (p.id === solo.id ? { ...p, ...rules } : p)) }));
+    else update((d) => ({ ...d, settings: { ...d.settings, base, ...rules } }));
     toast({ text: "Réglages enregistrés" });
   };
 
   return (
     <form className="card" onSubmit={submit}>
-      <h2>Vue « Tout »</h2>
-      <p>Chaque portfolio garde sa devise. Ici, tu choisis celle du total.</p>
-      <CurrencyField label="Devise du total" value={base} onChange={changeBase} />
-      <Field label="Limite de perte par mois, tout compris" inputMode="decimal" placeholder="Pas de limite" unit={unit} value={limit} onChange={(e) => setLimit(e.target.value)} />
-      <div className="two">
-        <Field label="Jaune jusqu'à ±" inputMode="decimal" unit={unit} value={neutral} onChange={(e) => setNeutral(e.target.value)} />
-        <Field label="Gros win dès" inputMode="decimal" unit={unit} value={big} onChange={(e) => setBig(e.target.value)} />
-      </div>
+      <h2>{solo ? `Calendrier ${solo.name}` : "Vue « Tout »"}</h2>
+      <p>{solo ? "La limite de perte et les couleurs des cases." : "Le total de tous tes portfolios. Chaque portfolio garde ses propres couleurs, réglables avec le crayon en haut de son calendrier."}</p>
+      {!solo && <CurrencyField label="Devise du total" value={base} onChange={changeBase} />}
+      <Field label={solo ? "Limite de perte par mois" : "Limite de perte par mois, tout compris"} inputMode="decimal" placeholder="Pas de limite" unit={unit} value={limit} onChange={(e) => setLimit(e.target.value)} />
+      <Thresholds neutral={neutral} big={big} currency={base} onNeutral={setNeutral} onBig={setBig} />
       {error && <p className="error" role="alert">{error}</p>}
       <button className="btn">Enregistrer</button>
     </form>

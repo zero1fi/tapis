@@ -1,5 +1,5 @@
 // Tous les textes du site, en français et en anglais. La langue suit le navigateur.
-const V = "0.3.0";
+const V = "0.4.0";
 const FR = navigator.languages.some((l) => l.toLowerCase().startsWith("fr"));
 const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
 const nb = (n, d = 0) => new Intl.NumberFormat(FR ? "fr-FR" : "en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n).replace(/\u202f/g, "\u00a0");

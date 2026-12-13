@@ -2,10 +2,12 @@ import { isTauri } from "@tauri-apps/api/core";
 import { emitTo, listen } from "@tauri-apps/api/event";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, errorText, fetchRates } from "./api";
-import { consequences, isoOf, round, suggestions } from "./calc";
+import { afterLoss, GAMBLING, helpOf, signals } from "./aide";
+import { consequences, isoOf, rate, round, suggestions } from "./calc";
 import { CURRENCIES, money } from "./format";
 import { KINDS, type Data, type Entry, type Portfolio } from "./model";
 import { Party } from "../ui/Party";
+import { Tip } from "../ui/Aide";
 
 export interface Toast {
   id: number;
@@ -62,6 +64,7 @@ export function StoreProvider({ pseudo, initial, onLogout, children }: Props) {
   const live = useRef(initial);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const [party, setParty] = useState<{ id: number; text: string } | null>(null);
+  const [tip, setTip] = useState<{ id: number; title: string; text: string } | null>(null);
 
   const drop = useCallback((id: number) => setToasts((l) => l.filter((t) => t.id !== id)), []);
 
@@ -95,9 +98,19 @@ export function StoreProvider({ pseudo, initial, onLogout, children }: Props) {
     const ok = await update(change);
     if (!ok) return { ok, text, alert, big: !!big };
     if (entry.date === isoOf(new Date())) void api.markNoted(entry.date).catch(() => {});
+    const net = round(entry.won - entry.lost);
+    const help = helpOf(live.current);
     if (alert) toast({ text: alert, tone: "warn" });
     else if (big) setParty({ id: Date.now(), text: money(big.net, p.currency, true) });
     else toast({ text: editing ? "Entrée modifiée" : text });
+    // Après une perte au casino ou aux paris : un conseil, pas une leçon
+    if (net < 0 && !editing && help.on && GAMBLING.includes(p.kind)) {
+      const { base, perEur } = live.current.settings;
+      const r = rate(p.currency, base, perEur);
+      const sig = signals(live.current, isoOf(new Date()));
+      const loss = r === null ? -net : -net * r;
+      setTip({ id: Date.now(), ...afterLoss(loss, r === null ? p.currency : base, sig, r === null ? { ...help, hourly: null } : help) });
+    }
     return { ok, text, alert, big: !!big };
   }, [toast, update]);
 
@@ -148,6 +161,7 @@ export function StoreProvider({ pseudo, initial, onLogout, children }: Props) {
     <Ctx.Provider value={value}>
       {children}
       {party && <Party key={party.id} text={party.text} onDone={() => setParty(null)} />}
+      {tip && <Tip key={tip.id} title={tip.title} text={tip.text} onDone={() => setTip(null)} />}
       <div className="toasts" role="status" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.tone ?? ""}`}>

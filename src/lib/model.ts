@@ -38,6 +38,8 @@ export interface Settings {
   /** Combien d'unités de chaque devise pour 1 EUR */
   perEur: Record<string, number>;
   ratesAt: number | null;
+  /** Conseils de jeu. Absent dans les coffres d'avant la 0.4 */
+  help?: { on: boolean; hourly: number | null };
 }
 
 export interface Data {

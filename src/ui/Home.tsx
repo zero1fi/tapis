@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { bankroll, buildView, limitUse, round, shiftDay, shiftMonth, sumDays, sumMonth, type View } from "../lib/calc";
 import { dayShort, money, percent } from "../lib/format";
+import { advice, helpOf, signals } from "../lib/aide";
 import type { Data } from "../lib/model";
+import { AdviceList, openHelp } from "./Aide";
 import { Chip, Digits, Icon } from "./bits";
 import { Curve } from "./Evolution";
 import { sign, Spark } from "./Score";
@@ -27,6 +29,7 @@ export function Home({ data, view, today, onWrite, onOpen }: Props) {
   const views = useMemo(() => new Map(data.portfolios.map((p) => [p.id, buildView(data, p.id)])), [data]);
   const last = useMemo(() => data.entries.map((e, i) => ({ e, i })).sort((a, b) => (a.e.date === b.e.date ? b.i - a.i : a.e.date < b.e.date ? 1 : -1)).slice(0, 7).map((x) => x.e), [data.entries]);
   const noted = data.entries.some((e) => e.date === today);
+  const tips = useMemo(() => (helpOf(data).on ? advice(signals(data, today), helpOf(data)) : []), [data, today]);
 
   const facts: [string, number][] = [
     ["Aujourd'hui", view.days.get(today)?.net ?? 0],
@@ -52,6 +55,13 @@ export function Home({ data, view, today, onWrite, onOpen }: Props) {
           </dl>
         </div>
       </div>
+
+      {tips.length > 0 && (
+        <div className="card hometips">
+          <AdviceList items={tips} limit={2} />
+          <button className="txt" onClick={openHelp}>Tout voir dans l'aide</button>
+        </div>
+      )}
 
       <div className="card homecurve">
         <h2>Net cumulé sur 3 mois</h2>

@@ -9,7 +9,8 @@ export async function fake<T>(cmd: string, a: Record<string, unknown>): Promise<
   const open = (recovery: string | null) => ({ pseudo: (me = id), data: db.get(id)!.data, recovery }) as T;
   const key = () => "DEMO-" + crypto.randomUUID().slice(0, 23).toUpperCase();
   switch (cmd) {
-    case "accounts": return [...db.keys()] as T;
+    // Ouvre la page avec ?demo pour un compte « demo » (mot de passe demo1234) qui joue tous les jours
+    case "accounts": if (location.search.includes("demo") && !db.size) db.set("demo", { password: "demo1234", key: key(), data: demo() }); return [...db.keys()] as T;
     case "create_account": {
       if (acc) throw "ERR_EXISTS";
       db.set(id, { password: String(a.password), key: key(), data: String(a.data) });
@@ -28,4 +29,20 @@ export async function fake<T>(cmd: string, a: Record<string, unknown>): Promise<
     case "logout": me = null; return undefined as T;
     default: return true as T;
   }
+}
+
+function demo(): string {
+  const day = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const nets = [-60, -35, -120, 40, -80, -25, 15, -50];
+  const entries = nets.map((n, i) => ({ id: `d${i}`, pid: "c", date: day(i + 1), won: Math.max(0, n), lost: Math.max(0, -n), staked: 0, note: "" }));
+  return JSON.stringify({
+    version: 1,
+    portfolios: [{ id: "c", name: "Casino", kind: "casino", currency: "EUR", color: "#a78bfa", neutral: 2, big: 100, limit: null, capital: null }],
+    entries,
+    settings: { base: "EUR", neutral: 2, big: 100, limit: null, perEur: {}, ratesAt: null },
+  });
 }

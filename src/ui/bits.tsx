@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref, type RefObject } from "react";
-import { CURRENCIES } from "../lib/format";
+import { parseAmount } from "../lib/calc";
+import { CURRENCIES, money, symbol } from "../lib/format";
 import type { Kind } from "../lib/model";
 
 const GLYPH: Record<Kind | "all", ReactNode> = {
@@ -63,6 +64,7 @@ const PATHS = {
   max: "M6.5 6.5h11v11h-11z",
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6M12 17v.01",
 } as const;
 
 export function Icon({ name, size = 18 }: { name: keyof typeof PATHS; size?: number }) {
@@ -134,3 +136,42 @@ export function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number]
   }, []);
   return [ref, w];
 }
+
+interface ThresholdProps {
+  neutral: string;
+  big: string;
+  currency: string;
+  onNeutral: (v: string) => void;
+  onBig: (v: string) => void;
+}
+
+/** Les deux seuils de couleur du calendrier, avec un exemple sous les yeux. */
+export function Thresholds({ neutral, big, currency, onNeutral, onBig }: ThresholdProps) {
+  const unit = symbol(currency);
+  return (
+    <fieldset className="thresholds">
+      <legend>Couleur des cases du calendrier</legend>
+      <div className="two">
+        <Field label="Case jaune entre ±" inputMode="decimal" unit={unit} value={neutral} onChange={(e) => onNeutral(e.target.value)} hint="Journée presque à zéro." />
+        <Field label="Case dorée dès" inputMode="decimal" unit={unit} placeholder="Jamais" value={big} onChange={(e) => onBig(e.target.value)} hint="Net de la journée." />
+      </div>
+      <Legend neutral={neutral} big={big} currency={currency} />
+    </fieldset>
+  );
+}
+
+/** Ce que veulent dire les couleurs, avec les montants choisis. */
+export function Legend({ neutral, big, currency }: { neutral: string; big: string; currency: string }) {
+  const n = parseAmount(neutral) ?? 0;
+  const b = parseAmount(big) ?? 0;
+  const m = (x: number) => money(x, currency, true);
+  return (
+    <div className="legend" aria-label="Exemple des couleurs du calendrier">
+      <span className="t-loss"><b>{m(-(n * 2 || 10))}</b><small>Perte</small></span>
+      <span className="t-flat"><b>{n ? `± ${money(n, currency)}` : m(0)}</b><small>Presque zéro</small></span>
+      <span className="t-gain"><b>{m(b > 0 ? Math.max(n * 2, b / 2) : n * 2 || 10)}</b><small>Gain</small></span>
+      {b > 0 && <span className="t-big"><b>{m(b)}</b><small>Gros win</small></span>}
+    </div>
+  );
+}
+

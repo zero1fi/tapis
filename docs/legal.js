@@ -38,7 +38,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     confidentialite: ["Confidentialité", [
       ["En bref", ["Pas de serveur, pas d'inscription en ligne, pas de publicité, pas de statistiques, pas de cookie. Ce que tu écris dans Tapis reste sur ton PC."]],
       ["Ce que l'appli enregistre", ["Tout est dans <code>%LOCALAPPDATA%\\fr.zero1fi.tapis</code> :", puces([
-        "un fichier chiffré par compte, dans <code>comptes</code>, avec tes portfolios, tes montants, tes notes et tes réglages ;",
+        "un fichier chiffré par compte, dans <code>comptes</code>, avec tes portfolios, tes montants, tes notes, tes réglages et, si tu l'indiques dans l'Aide, ce que tu gagnes de l'heure ;",
         "une copie <code>.bak</code> de sa version précédente, chiffrée aussi ;",
         "<code>reglages.json</code>, en clair : le raccourci, l'heure du rappel, le dernier jour noté et le choix pour les mises à jour, jamais un montant ;",
         "le cache de WebView2, le composant de Windows qui affiche les fenêtres.",
@@ -60,7 +60,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     licence: ["Licence", [["Tapis", [`<pre>${MIT}</pre>`]]]],
     credits: ["Crédits", [["Fait par d'autres", [liste]], ["Le reste", ["Le logo, les icônes et la table en 3D ont été dessinés pour Tapis. Les cours des devises viennent de Coinbase."]]]],
     versions: ["Versions", [
-      ["0.3.0, décembre 2026", ["Tapis te prévient quand une nouvelle version sort, et l'installe en un clic.", `<a href="${FICHIER}">Télécharger la version ${V}</a>`]],
+      ["0.4.0, décembre 2026", [puces(["une page Aide : tes jours de jeu, les signes à surveiller et des numéros pour parler à quelqu'un", "un conseil quand tu notes une perte au casino ou aux paris", "tes pertes traduites en heures de travail", "les couleurs du calendrier expliquées, avec un exemple"]), `<a href="${FICHIER}">Télécharger la version ${V}</a>`]],
+      ["0.3.0, décembre 2026", ["Tapis te prévient quand une nouvelle version sort, et l'installe en un clic."]],
       ["0.2.0, décembre 2026", [puces(["un accueil avec le mois, la semaine et le solde", "l'année entière sur un écran", "les plateformes et les étiquettes", "une image du mois à partager", "la saisie rapide avec Ctrl+Alt+N et le rappel du soir"])]],
       ["0.1.0, décembre 2026", ["La première : comptes chiffrés, calendrier, courbes, portfolios dans plusieurs devises et limite de perte."]],
       ["Mettre à jour", ["À partir de la 0.3.0, une fenêtre s'ouvre dans Tapis quand une version sort. Clique sur « Mettre à jour », tes comptes restent en place.", "Avec la 0.1.0 ou la 0.2.0, télécharge la dernière version ici et lance l'installateur une fois."]],
@@ -75,7 +76,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     confidentialite: ["Privacy", [
       ["In short", ["No server, no online sign-up, no ads, no analytics, no cookies. What you write in Tapis stays on your PC."]],
       ["What the app saves", ["Everything is in <code>%LOCALAPPDATA%\\fr.zero1fi.tapis</code>:", puces([
-        "one encrypted file per account, in <code>comptes</code>, with your portfolios, amounts, notes and settings;",
+        "one encrypted file per account, in <code>comptes</code>, with your portfolios, amounts, notes, settings and, if you enter it in Help, your hourly pay;",
         "a <code>.bak</code> copy of its previous version, encrypted too;",
         "<code>reglages.json</code>, in plain text: the shortcut, the reminder time, the last day you logged and your choice about updates, never an amount;",
         "the cache of WebView2, the Windows component that draws the windows.",
@@ -97,7 +98,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     licence: ["License", [["Tapis", [`<pre>${MIT}</pre>`]]]],
     credits: ["Credits", [["Made by others", [liste]], ["Everything else", ["The logo, the icons and the 3D table were drawn for Tapis. Currency rates come from Coinbase."]]]],
     versions: ["Versions", [
-      ["0.3.0, December 2026", ["Tapis tells you when a new version is out, and installs it in one click.", `<a href="${FICHIER}">Download version ${V}</a>`]],
+      ["0.4.0, December 2026", [puces(["a Help page: how often you play, warning signs, and numbers to talk to someone", "a tip when you log a casino or betting loss", "your losses shown in hours of work", "the calendar colours explained, with an example"]), `<a href="${FICHIER}">Download version ${V}</a>`]],
+      ["0.3.0, December 2026", ["Tapis tells you when a new version is out, and installs it in one click."]],
       ["0.2.0, December 2026", [puces(["a home screen with the month, the week and the balance", "the whole year on one screen", "platforms and tags", "a picture of the month to share", "quick entry with Ctrl+Alt+N and the evening reminder"])]],
       ["0.1.0, December 2026", ["The first one: encrypted accounts, calendar, charts, portfolios in several currencies and a loss limit."]],
       ["Updating", ["From 0.3.0 on, a window opens in Tapis when a version is out. Click “Mettre à jour” and your accounts stay in place.", "On 0.1.0 or 0.2.0, download the latest version here and run the installer once."]],

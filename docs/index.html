@@ -11,6 +11,10 @@
 <meta property="og:description" content="Appli Windows gratuite. Casino, paris sportifs, memecoins, épargne. Tout reste sur ton PC.">
 <meta property="og:url" content="https://zero1fi.github.io/tapis/">
 <meta property="og:image" content="https://zero1fi.github.io/tapis/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone.png">
@@ -19,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="saut" href="#essai" data-t="skip"></a>
+<a class="saut" href="#debut" data-t="skip"></a>
 <div class="table" aria-hidden="true"><canvas></canvas></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 3v12M6.500 10 12 15.500 17.500 10M4 20.500h16"/></symbol>
@@ -39,11 +43,12 @@
 </header>
 
 <main id="haut" tabindex="-1">
-  <section class="hero" data-cam="0,1.5,37,0.9,0.12,0.2,-0.02" data-camm="0,1.6,76,0.98,0,0,0.12">
+  <section class="hero" id="debut" tabindex="-1" data-cam="0,1.5,37,0.9,0.12,0.2,-0.02" data-camm="0,1.6,76,0.98,0,0,0.12">
     <h1 class="cache">Tapis. <span data-t="arc"></span></h1>
     <p class="cache" data-t="alt"></p>
     <div class="mise">
       <p class="compteur" hidden></p>
+      <p class="promesse" data-t="arc"></p>
       <a class="btn" data-get><span><b></b><small></small></span><svg width="26" height="26"><use href="#bas"/></svg></a>
       <p class="indice" data-t="hint"></p>
     </div>
@@ -74,7 +79,7 @@
       <div class="onglets" role="tablist"></div>
     </div>
     <div class="ecran" data-tilt>
-      <img src="img/mois.webp" width="1920" height="1216" class="on" data-a="altShots.0" id="vue0" role="tabpanel">
+      <img src="img/mois.webp" srcset="img/mois-960.webp 960w, img/mois.webp 1920w" sizes="(max-width: 700px) 720px, (max-width: 1060px) 100vw, 75vw" width="1920" height="1216" loading="lazy" decoding="async" class="on" data-a="altShots.0" id="vue0" role="tabpanel">
       <img src="img/annee.webp" width="1920" height="1216" loading="lazy" data-a="altShots.1" id="vue1" role="tabpanel">
       <img src="img/evolution.webp" width="1920" height="1216" loading="lazy" data-a="altShots.2" id="vue2" role="tabpanel">
     </div>

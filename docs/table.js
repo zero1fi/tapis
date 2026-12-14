@@ -358,7 +358,7 @@ const Table = (() => {
   function start(canvas, t) {
     cv = canvas;
     texts = t;
-    gl = cv.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+    gl = cv.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "default" });
     if (!gl) return false;
     progC = program(VSC, FSC);
     progJ = program(VSJ, FSJ);

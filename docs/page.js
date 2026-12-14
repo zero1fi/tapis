@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const petit = () => innerWidth < 700;
-  const COULEURS = { casino: "#a78bfa", bets: "#5aa9ff", trading: "#2fc4d6", savings: "#f28fc0", custom: "#f29a5c" };
+  const COULEURS = { casino: "#c42b49", bets: "#5aa9ff", trading: "#2fc4d6", savings: "#f28fc0", custom: "#f29a5c" };
   const DESSINS = Object.fromEntries(Object.keys(COULEURS).map((k, i) => [k, Table.GLYPHS[i]]));
   const jeton = (k, n) => `<svg width="${n}" height="${n}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${COULEURS[k]}"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#efe9da" stroke-width="5" stroke-dasharray="7.2 10.079" stroke-dashoffset="3.6"/><circle cx="20" cy="20" r="12.8" fill="#101614"/><path fill="${COULEURS[k]}" fill-rule="evenodd" d="${DESSINS[k]}"/></svg>`;
 
@@ -36,7 +36,7 @@
     ["#5aa9ff", "M13.500 15h13v11.500h-13zM13.500 19h13M17 13v3.500M23 13v3.500"],
     ["#e2506b", "M20 13v8.500M20 26.300v.1"],
     ["#f0b23c", "M20 23.500V13M16 16.500l4-3.800 4 3.800M14 22v4.500h12V22"],
-    ["#a78bfa", "M14.500 19.500h11v7.500h-11zM16.800 19.500v-2.800a3.200 3.200 0 0 1 6.400 0v2.800"],
+    ["#efe6d0", "M14.500 19.500h11v7.500h-11zM16.800 19.500v-2.800a3.200 3.200 0 0 1 6.400 0v2.800"],
   ];
   const cases = $$(".parties a").map((a, k) => {
     const [c, d] = ICONES[k];
@@ -58,8 +58,22 @@
   }).catch(() => { /* GitHub ne répond pas : la page vit sans compteur */ });
 
   // Découpe des titres et des paragraphes en mots
-  for (const h of $$("[data-mots]")) h.innerHTML = h.textContent.split(" ").map((m, i) => `<span class="m" style="--i:${i}"><i>${m}</i></span>`).join(" ");
-  for (const p of $$(".corps")) p.innerHTML = p.textContent.split(" ").map((m, i) => `<span class="f" style="--i:${i}">${m}</span>`).join(" ");
+  // Chaque partie a sa façon d'entrer : mot par mot par défaut, sinon rideau, lettres qui tombent ou glissement
+  const TITRES = { appli: "rideau", image: "lettres", donnees: "glisse" }, TEXTES = { image: "monte", donnees: "volet" };
+  for (const h of $$("[data-mots]")) {
+    const e = TITRES[h.closest("section")?.id];
+    if (e) h.classList.add(e);
+    if (e === "rideau") continue;
+    let n = 0;
+    h.innerHTML = h.textContent.split(" ").map((m, i) => e === "lettres"
+      ? `<span class="m">${[...m].map((l) => `<i style="--i:${n++}">${l}</i>`).join("")}</span>`
+      : `<span class="m" style="--i:${i}"><i>${m}</i></span>`).join(" ");
+  }
+  for (const p of $$(".corps")) {
+    const e = TEXTES[p.closest("section")?.id];
+    if (e) p.classList.add(e);
+    if (e !== "volet") p.innerHTML = p.textContent.split(" ").map((m, i) => `<span class="f" style="--i:${i}">${m}</span>`).join(" ");
+  }
 
   // Contenus répétés
   const onglets = $(".onglets"), vues = $$(".ecran img");
@@ -126,10 +140,13 @@
   });
   const radios = (l) => l.map((t, i) => `<button type="button" role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}">${t}</button>`).join("");
   montre(vues)(0);
+  // Sur téléphone la capture défile : le fondu à droite part quand on arrive au bout
+  const ecran = $(".ecran");
+  ecran.addEventListener("scroll", () => ecran.classList.toggle("bout", ecran.scrollLeft + ecran.clientWidth >= ecran.scrollWidth - 4), { passive: true });
   groupe(onglets, "aria-selected", montre(vues));
   const tirages = $$(".face img"), carte = $(".carte"), parts = $(".image .segments");
   parts.innerHTML = radios(T.shareOpt);
-  for (const t of tirages) t.alt = T.shareAlt;
+  tirages.forEach((t, i) => (t.alt = `${T.shareAlt}, ${T.shareOpt[i].toLowerCase()}`));
   montre(tirages)(0);
   // Changer d'image retourne la carte
   groupe(parts, "aria-checked", async (i) => {

@@ -36,7 +36,7 @@ const T = FR ? {
   altShots: ["Le calendrier de juin dans Tapis, avec le net de chaque jour", "Les douze mois de l'année dans Tapis", "La courbe du net cumulé et le solde dans Tapis"],
   kindsP: "Un portfolio par activité, chacun dans sa devise : euro, dollar, SOL ou une autre. « Tout » les additionne.",
   limH: "Fixe ta limite avant de jouer",
-  limP: "Choisis la perte que tu acceptes par mois. Tapis te prévient à 80 %, puis quand tu l'atteins. Il ne bloque rien : c'est toi qui décides de t'arrêter.",
+  limP: "Choisis la perte que tu acceptes par mois. Tapis te prévient à 80 %, puis quand tu l'atteins. Il ne bloque rien : c'est toi qui décides de t'arrêter. Dans l'Aide, tu vois tes jours de jeu, tes pertes en heures de travail et qui appeler si ça déborde.",
   limL: "Perdu ce mois-ci", limOf: (a, b) => `${a} sur ${b}`,
   limS: ["Limite de perte du mois", "Tu approches de ta limite", "Limite du mois atteinte"],
   help: `Si le jeu te pèse, Joueurs Info Service répond tous les jours au <a href="tel:+33974751313">09 74 75 13 13</a>, ou sur <a href="https://www.joueurs-info-service.fr">joueurs-info-service.fr</a>.`,
@@ -48,7 +48,7 @@ const T = FR ? {
   safeOff: "Sans le mot de passe", safeOn: "Avec le mot de passe",
   facts: [
     ["Mot de passe oublié", "À la création du compte, Tapis te donne une clé de secours. C'est le seul autre moyen d'entrer : note-la ailleurs que sur ce PC."],
-    ["Rien n'est envoyé", "Pas de serveur, pas d'inscription, pas de statistiques. Tapis va seulement voir si une nouvelle version est sortie, et chercher les cours publics sur Coinbase quand tu utilises une autre devise que l'euro."],
+    ["Rien de ton compte n'est envoyé", "Pas de serveur, pas d'inscription, pas de statistiques. Tapis va seulement voir si une nouvelle version est sortie, et chercher les cours publics sur Coinbase quand tu utilises une autre devise que l'euro."],
     ["Une copie de secours", "La version précédente de ton fichier est gardée à côté, au cas où une sauvegarde serait coupée."],
   ],
   getH: "Installe Tapis",
@@ -67,13 +67,13 @@ const T = FR ? {
   arc: "Log what you win and what you lose, every day", month: "June, example",
   days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   alt: "A casino table seen from above. The month of June is printed on the felt and each day holds a stack of chips: green for a winning day, red for a losing day, gold for a big win.",
-  get: "Download Tapis", getMeta: "Free, Windows 10 and 11, in French",
+  get: "Download Tapis", getMeta: "Free, Windows 10 and 11, 3.3 MB",
   send: "Send the link to my PC", sendMeta: "Tapis runs on Windows", sent: "Link copied",
   hint: MOBILE ? "Tap a stack to see that day." : "Hover a stack to see that day.",
   kinds: { casino: "Casino", bets: "Sports bets", trading: "Memecoins", savings: "Savings", custom: "Other" },
   tones: { gain: "Winning day", loss: "Losing day", flat: "Break-even day", big: "Big win" },
   dayName: (d) => `${d} June`, wonLost: (w, l) => `${w} won, ${l} lost`,
-  tryH: "June 30 is still empty, fill it in",
+  tryH: "30 June is still empty, fill it in",
   tryP: "In Tapis, these three keys open the same small window on top of whatever you're doing. Type two amounts and get back to your game.",
   quick: "Log today", won: "Won", lost: "Lost", kind: "Activity", add: "Add",
   needOne: "Enter at least one amount.", badNum: "Enter an amount, like 45.50.",
@@ -82,13 +82,13 @@ const T = FR ? {
   appH: "One look and you know how your month is going",
   tabs: [
     ["Calendar", "Green, red or yellow depending on the day. A big win turns gold, from the amount you choose."],
-    ["Year", "All twelve months on one screen, so you can see when things turn."],
+    ["Year", "All twelve months on one screen, so you can spot your good and bad stretches."],
     ["Trend", "The curve, your balance if you enter what you started with, and what each platform earns or costs you."],
   ],
   altShots: ["June's calendar in Tapis, with the net result of each day", "The twelve months of the year in Tapis", "The running net curve and balance in Tapis"],
-  kindsP: "One portfolio per activity, each in its own currency: euro, dollar, SOL or another. “Tout” adds them all up.",
+  kindsP: "One portfolio per activity, each in its own currency: euro, dollar, SOL or another. “Tout” (All) adds them up.",
   limH: "Set your limit before you play",
-  limP: "Pick the loss you can live with each month. Tapis warns you at 80%, then when you reach it. It doesn't block anything: stopping is your call.",
+  limP: "Pick the loss you can live with each month. Tapis warns you at 80%, then when you reach it. It doesn't block anything: stopping is your call. The Help page shows how often you play, your losses in hours of work, and who to call if it gets out of hand.",
   limL: "Lost this month", limOf: (a, b) => `${a} of ${b}`,
   limS: ["Monthly loss limit", "You're getting close to your limit", "Monthly limit reached"],
   help: `If gambling is weighing on you, in the UK <a href="https://www.gamcare.org.uk">GamCare</a> is free to call on <a href="tel:+448088020133">0808 8020 133</a>.`,
@@ -100,7 +100,7 @@ const T = FR ? {
   safeOff: "Without the password", safeOn: "With the password",
   facts: [
     ["Forgot your password", "When you create your account, Tapis gives you a recovery key. It's the only other way in, so keep it somewhere other than this PC."],
-    ["Nothing is sent", "No server, no sign-up, no analytics. Tapis only checks whether a new version is out, and fetches public rates from Coinbase when you use a currency other than the euro."],
+    ["Nothing from your account is sent", "No server, no sign-up, no analytics. Tapis only checks whether a new version is out, and fetches public rates from Coinbase when you use a currency other than the euro."],
     ["A backup copy", "The version before your last change is kept next to the file, in case a save gets cut off."],
   ],
   getH: "Install Tapis",
@@ -124,7 +124,7 @@ if (FR) colle(T);
 // Le fichier de la dernière version publiée sur GitHub, c'est lui que le compteur compte
 const FICHIER = "https://github.com/zero1fi/tapis/releases/latest/download/Tapis-setup.exe";
 document.documentElement.lang = FR ? "fr" : "en";
-document.querySelector('meta[name="description"]').content = T.desc;
+if (!document.body.dataset.page) document.querySelector('meta[name="description"]').content = T.desc;
 const lire = (k) => k.split(".").reduce((o, p) => o?.[p], T);
 for (const el of document.querySelectorAll("[data-t]")) el.textContent = lire(el.dataset.t);
 for (const el of document.querySelectorAll("[data-h]")) el.innerHTML = lire(el.dataset.h);

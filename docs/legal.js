@@ -83,7 +83,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       ]), "Your username is the name of your account's file, so someone using your Windows session can see it. If you tick “Lancer Tapis avec Windows”, a startup entry is added."]],
       ["Password and recovery key", ["They aren't stored anywhere. If you lose both, nobody can reopen your account, me included."]],
       ["Internet connections", ["At launch and then every six hours, Tapis asks GitHub whether a new version is out, and only downloads it if you say yes. GitHub sees your IP address, and nothing from your account. You can turn this off in the settings.", "When you use a currency other than the euro, Tapis asks <code>api.coinbase.com</code> for public rates. Coinbase then sees your IP address, like any website would, but none of your amounts."]],
-      ["The site", ["Static pages, no form is ever sent and nothing is kept in your browser. What you type in the June 30 box doesn't leave the page. Fonts come from the site itself.", "The download counter comes from GitHub: your browser asks <code>api.github.com</code>, which sees your IP address. GitHub gives a total, never who downloaded.", `The host, ${HOST.nom}, may keep technical logs, including IP addresses, to protect its service.`]],
+      ["The site", ["Static pages, no form is ever sent and nothing is kept in your browser. What you type in the 30 June box doesn't leave the page. Fonts come from the site itself.", "The download counter comes from GitHub: your browser asks <code>api.github.com</code>, which sees your IP address. GitHub gives a total, never who downloaded.", `The host, ${HOST.nom}, may keep technical logs, including IP addresses, to protect its service.`]],
       ["Deleting everything", ["You can delete an account in the settings. When uninstalling, tick the box that removes app data to clear the rest."]],
       ["Your rights", [`I hold no data about you, so there's nothing to hand over or delete. For a question: ${moi}. You can also contact your data protection authority.`]],
     ]],
@@ -106,9 +106,28 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     ]],
   };
 
-  const [titre, sections] = PAGES[document.body.dataset.page];
+  // Une description par page, pour les moteurs de recherche et les liens partagés
+  const DESC = FR ? {
+    mentions: "Qui publie Tapis, qui héberge le site et comment me joindre.",
+    confidentialite: "Ce que Tapis enregistre sur ton PC, ses seules connexions à internet et comment tout effacer.",
+    conditions: "Les règles d'utilisation de Tapis : un carnet gratuit, sans garantie, qui ne permet pas de jouer.",
+    licence: "Tapis est sous licence MIT : le texte complet.",
+    credits: "Les bibliothèques et les polices utilisées par Tapis, avec leur licence.",
+    versions: "Ce qui a changé dans chaque version de Tapis, et comment mettre à jour.",
+  } : {
+    mentions: "Who publishes Tapis, who hosts the site and how to reach me.",
+    confidentialite: "What Tapis saves on your PC, the only times it goes online, and how to delete everything.",
+    conditions: "The terms for using Tapis: a free notebook, no warranty, and no way to gamble with it.",
+    licence: "Tapis is under the MIT License: the full text.",
+    credits: "The libraries and fonts Tapis uses, with their licenses.",
+    versions: "What changed in each version of Tapis, and how to update.",
+  };
+  const page = document.body.dataset.page;
+  const [titre, sections] = PAGES[page];
   const bloc = (p) => (/^<(ul|pre)/.test(p) ? p : `<p>${p}</p>`);
+  const jour = page === "confidentialite" ? 13 : 12;
   document.title = `Tapis, ${titre.toLowerCase()}`;
+  document.querySelector('meta[name="description"]').content = DESC[page];
   document.querySelector(".page h1").textContent = titre;
-  document.querySelector(".loi").innerHTML = sections.map(([h, ps]) => `<h2>${h}</h2>${ps.map(bloc).join("")}`).join("") + `<p class="date">${FR ? "Mis à jour le 12 décembre 2026" : "Last updated 12 December 2026"}</p>`;
+  document.querySelector(".loi").innerHTML = sections.map(([h, ps]) => `<h2>${h}</h2>${ps.map(bloc).join("")}`).join("") + `<p class="date">${FR ? `Mis à jour le ${jour} décembre 2026` : `Last updated ${jour} December 2026`}</p>`;
 })();
